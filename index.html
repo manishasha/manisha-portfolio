@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Loop is a simple, responsive social feed demo built with HTML, CSS, and JavaScript.">
+  <title>Loop — Find your people</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Loop home"><span class="brand-mark">◎</span> loop</a>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search Loop" aria-label="Search posts"></label>
+    <button class="avatar avatar-you" aria-label="Your profile">M</button>
+  </header>
+
+  <div class="layout" id="home">
+    <aside class="sidebar" aria-label="Main navigation">
+      <nav>
+        <a class="nav-link active" href="#home"><span>⌂</span> Home</a>
+        <a class="nav-link" href="#explore"><span>⌕</span> Explore</a>
+        <a class="nav-link" href="#notifications"><span>♡</span> Notifications <b class="badge">3</b></a>
+        <a class="nav-link" href="#messages"><span>✉</span> Messages</a>
+        <a class="nav-link" href="#profile"><span>◉</span> Profile</a>
+      </nav>
+      <div class="sidebar-note"><strong>Your space, your pace.</strong><p>A little corner of the internet to share what matters.</p></div>
+      <p class="copyright">A beginner project by Manisha · <a href="https://github.com/manishasha">GitHub</a></p>
+    </aside>
+
+    <main class="feed" aria-label="Social feed">
+      <div class="feed-heading"><div><p class="eyebrow">YOUR COMMUNITY</p><h1>Home</h1></div><span class="online-dot">● &nbsp;All caught up</span></div>
+      <div class="feed-tabs" role="tablist" aria-label="Feed type">
+        <button class="feed-tab selected" data-feed="for-you" role="tab" aria-selected="true">For you</button>
+        <button class="feed-tab" data-feed="following" role="tab" aria-selected="false">Following</button>
+      </div>
+
+      <form class="composer card" id="postForm">
+        <div class="compose-row"><span class="avatar avatar-you">M</span><label class="sr-only" for="postText">Write a post</label><textarea id="postText" rows="2" maxlength="280" placeholder="What's on your mind, Manisha?"></textarea></div>
+        <div class="compose-footer"><span id="charCount">0 / 280</span><button class="primary-button" type="submit">Share post <span aria-hidden="true">↗</span></button></div>
+      </form>
+
+      <section class="posts" id="posts" aria-live="polite" aria-label="Posts">
+        <article class="post card" data-category="following">
+          <div class="post-head"><span class="avatar avatar-lavender">A</span><div class="person"><strong>Alex Morgan</strong><span>@alexmakes · 2h</span></div><button class="more-button" aria-label="More post options">···</button></div>
+          <p class="post-copy">Spent the morning learning something new and finally got my little project working. That moment when it clicks is the best ✨</p>
+          <div class="post-tags"><a href="#learning">#learning</a><a href="#buildinpublic">#buildinpublic</a></div>
+          <div class="post-actions"><button class="like-button" aria-pressed="false"><span>♡</span> <b>24</b> <span class="action-label">likes</span></button><button class="comment-button"><span>◯</span> 6 <span class="action-label">replies</span></button><button class="share-button" aria-label="Share post">↗ <span class="action-label">Share</span></button></div>
+        </article>
+
+        <article class="post card" data-category="for-you">
+          <div class="post-head"><span class="avatar avatar-peach">J</span><div class="person"><strong>Jamie Rivera</strong><span>@jamier · 4h</span></div><button class="more-button" aria-label="More post options">···</button></div>
+          <p class="post-copy">Friendly reminder: you don't have to have it all figured out to take the next step. Start small, stay curious, and give yourself credit for showing up 🌱</p>
+          <div class="post-actions"><button class="like-button" aria-pressed="false"><span>♡</span> <b>58</b> <span class="action-label">likes</span></button><button class="comment-button"><span>◯</span> 12 <span class="action-label">replies</span></button><button class="share-button" aria-label="Share post">↗ <span class="action-label">Share</span></button></div>
+        </article>
+
+        <article class="post card" data-category="following">
+          <div class="post-head"><span class="avatar avatar-mint">S</span><div class="person"><strong>Sam Chen</strong><span>@samcodes · 6h</span></div><button class="more-button" aria-label="More post options">···</button></div>
+          <p class="post-copy">What are you building this week? I'm working on a tiny habit tracker and trying to keep the design simple. Drop your project below — I'd love to see it!</p>
+          <div class="post-tags"><a href="#creative">#creative</a></div>
+          <div class="post-actions"><button class="like-button" aria-pressed="false"><span>♡</span> <b>17</b> <span class="action-label">likes</span></button><button class="comment-button"><span>◯</span> 9 <span class="action-label">replies</span></button><button class="share-button" aria-label="Share post">↗ <span class="action-label">Share</span></button></div>
+        </article>
+        <p class="empty-state" id="emptyState" hidden>No posts match your search yet.</p>
+      </section>
+    </main>
+
+    <aside class="right-rail" aria-label="Community highlights">
+      <section class="rail-card card"><p class="eyebrow">TRENDING</p><h2>Topics to explore</h2><a class="trend" href="#buildinpublic"><span>#buildinpublic</span><small>1.2k posts</small></a><a class="trend" href="#creativity"><span>#creativity</span><small>864 posts</small></a><a class="trend" href="#webdevelopment"><span>#webdevelopment</span><small>530 posts</small></a><a class="trend" href="#smallwins"><span>#smallwins</span><small>216 posts</small></a></section>
+      <section class="rail-card card people-card"><p class="eyebrow">GOOD PEOPLE</p><h2>People to follow</h2>
+        <div class="suggestion"><span class="avatar avatar-lavender">R</span><div class="person"><strong>Riley Park</strong><span>@rileycreates</span></div><button class="follow-button">Follow</button></div>
+        <div class="suggestion"><span class="avatar avatar-peach">T</span><div class="person"><strong>Taylor James</strong><span>@taylorbuilds</span></div><button class="follow-button">Follow</button></div>
+        <div class="suggestion"><span class="avatar avatar-mint">K</span><div class="person"><strong>Kai Patel</strong><span>@kailearns</span></div><button class="follow-button">Follow</button></div>
+      </section>
+      <p class="rail-footer">About · Guidelines · Privacy<br>Made for learning, with care.</p>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
